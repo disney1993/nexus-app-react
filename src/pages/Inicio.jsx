@@ -2,11 +2,13 @@ import { useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { getBestsellers } from '../services/api';
 import { useApi } from '../hooks/useApi';
+import { useIsMobile } from '../hooks/useMediaQuery';
 import TarjetaLibro from '../components/TarjetaLibro';
 import { useAuth } from '../context/AuthContext';
 
 export default function Landing() {
   const { user } = useAuth();
+  const isMobile = useIsMobile();
   const fetcher = useCallback(() => getBestsellers(), []);
   const { data: bestsellers, loading, error } = useApi(fetcher);
 
@@ -15,7 +17,7 @@ export default function Landing() {
       {/* Hero */}
       <section style={styles.hero}>
         <div style={styles.heroContent}>
-          <h1 style={styles.heroTitle}>Nexus</h1>
+          <h1 style={{ ...styles.heroTitle, ...(isMobile ? { fontSize: '1.8rem' } : {}) }}>Nexus</h1>
           <p style={styles.heroSubtitle}>Librería universitaria · Co-Working · Cafetería · Eventos</p>
           <p style={styles.heroDesc}>
             Tu espacio multifuncional en el campus. Encuentra los mejores libros académicos, reserva
@@ -116,7 +118,7 @@ const styles = {
   },
   servicesSection: { background: '#e8e8e8', padding: '20px', borderTop: '1px solid #ccc' },
   servicesGrid: { display: 'flex', gap: '12px', flexWrap: 'wrap', maxWidth: 900, margin: '10px auto 0' },
-  serviceCard: { background: '#fff', border: '1px solid #ccc', padding: '15px', textAlign: 'center', width: 190 },
+  serviceCard: { background: '#fff', border: '1px solid #ccc', padding: '15px', textAlign: 'center', width: 190, maxWidth: '100%' },
   serviceIcon: { fontSize: '2rem' },
   serviceTitle: { color: '#333', fontSize: '14px', fontWeight: 'bold', margin: '8px 0 4px' },
   serviceDesc: { color: '#666', fontSize: '13px', lineHeight: 1.4 },

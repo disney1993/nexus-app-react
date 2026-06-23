@@ -52,6 +52,7 @@ const styles = {
     background: '#fff',
     cursor: 'pointer',
     width: 250,
+    maxWidth: '100%',
   },
   cardHover: {
     outline: '2px solid #0055aa',

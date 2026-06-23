@@ -35,8 +35,9 @@ export default function Login() {
 
         <form onSubmit={handleSubmit} style={styles.form}>
           <div style={styles.field}>
-            <label style={styles.label}>Email</label>
+            <label htmlFor="login-email" style={styles.label}>Email</label>
             <input
+              id="login-email"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -46,8 +47,9 @@ export default function Login() {
             />
           </div>
           <div style={styles.field}>
-            <label style={styles.label}>Contraseña</label>
+            <label htmlFor="login-password" style={styles.label}>Contraseña</label>
             <input
+              id="login-password"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -75,12 +77,16 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
+    padding: '15px',
+    boxSizing: 'border-box',
   },
   card: {
     background: '#fff',
     border: '1px solid #ccc',
     padding: '30px',
     width: 360,
+    maxWidth: '100%',
+    boxSizing: 'border-box',
     textAlign: 'center',
   },
   brand: { color: '#0055aa', fontSize: '1.8rem', fontWeight: 'bold', textDecoration: 'none' },

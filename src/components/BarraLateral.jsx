@@ -1,8 +1,13 @@
 import { useEffect, useState } from 'react';
 import { getCategories } from '../services/api';
+import { useIsMobile, useIsTablet } from '../hooks/useMediaQuery';
 
 export default function Sidebar({ filters, onChange }) {
   const [categories, setCategories] = useState([]);
+  const isMobile = useIsMobile();
+  const isTablet = useIsTablet();
+  const collapsible = isMobile || isTablet;
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     getCategories().then(setCategories).catch(() => {});
@@ -12,8 +17,19 @@ export default function Sidebar({ filters, onChange }) {
     onChange({ ...filters, [key]: value });
   }
 
+  if (collapsible && !open) {
+    return (
+      <button style={styles.toggleBtn} onClick={() => setOpen(true)}>
+        ☰ Categorías y filtros
+      </button>
+    );
+  }
+
   return (
-    <aside style={styles.sidebar}>
+    <aside style={{ ...styles.sidebar, ...(collapsible ? styles.sidebarCollapsible : {}) }}>
+      {collapsible && (
+        <button style={styles.closeBtn} onClick={() => setOpen(false)}>✕ Cerrar filtros</button>
+      )}
       <h3 style={styles.heading}>Categorías</h3>
       <ul style={styles.catList}>
         <li
@@ -89,6 +105,31 @@ const styles = {
     border: '1px solid #ccc',
     padding: '12px',
     height: 'fit-content',
+  },
+  sidebarCollapsible: {
+    width: '100%',
+    boxSizing: 'border-box',
+    marginBottom: '12px',
+  },
+  toggleBtn: {
+    width: '100%',
+    background: '#fff',
+    border: '1px solid #ccc',
+    color: '#333',
+    padding: '10px',
+    fontSize: '14px',
+    cursor: 'pointer',
+    marginBottom: '12px',
+  },
+  closeBtn: {
+    width: '100%',
+    background: '#eee',
+    border: '1px solid #ccc',
+    color: '#333',
+    padding: '8px',
+    fontSize: '13px',
+    cursor: 'pointer',
+    marginBottom: '10px',
   },
   heading: { color: '#333', fontSize: '14px', fontWeight: 'bold', marginBottom: '8px', borderBottom: '1px solid #ccc', paddingBottom: 4 },
   catList: { listStyle: 'none', padding: 0, margin: 0 },

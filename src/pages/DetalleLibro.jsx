@@ -3,11 +3,13 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { getBookById, createPurchase } from '../services/api';
 import { useApi } from '../hooks/useApi';
 import { useAuth } from '../context/AuthContext';
+import { useIsMobile } from '../hooks/useMediaQuery';
 
 export default function BookDetail() {
   const { id } = useParams();
   const { user, token } = useAuth();
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
   const [buying, setBuying] = useState(false);
   const [buyMsg, setBuyMsg] = useState('');
   const [buyErr, setBuyErr] = useState('');
@@ -36,12 +38,12 @@ export default function BookDetail() {
     <div style={styles.page}>
       <button style={styles.back} onClick={() => navigate(-1)}>← Volver</button>
 
-      <div style={styles.container}>
+      <div style={{ ...styles.container, ...(isMobile ? styles.containerMobile : {}) }}>
         <div style={styles.coverWrap}>
           <img
             src={book.cover_url}
             alt={book.title}
-            style={styles.cover}
+            style={{ ...styles.cover, ...(isMobile ? styles.coverMobile : {}) }}
             onError={(e) => { e.target.src = `https://picsum.photos/seed/book${book.id}/300/420`; }}
           />
         </div>
@@ -116,8 +118,10 @@ const styles = {
   page: { padding: '15px', background: '#f2f2f2', minHeight: '100vh' },
   back: { background: '#eee', border: '1px solid #ccc', color: '#333', padding: '4px 12px', cursor: 'pointer', marginBottom: '15px' },
   container: { display: 'flex', gap: '20px', maxWidth: 900, alignItems: 'flex-start' },
+  containerMobile: { flexDirection: 'column', alignItems: 'center' },
   coverWrap: { flexShrink: 0 },
   cover: { width: 220, border: '1px solid #ccc' },
+  coverMobile: { width: '60%', maxWidth: 220 },
   details: { flex: 1 },
   type: { background: '#555', color: '#fff', padding: '2px 8px', fontSize: '12px' },
   title: { color: '#111', fontSize: '1.5rem', fontWeight: 'bold', margin: '8px 0 4px', lineHeight: 1.3 },

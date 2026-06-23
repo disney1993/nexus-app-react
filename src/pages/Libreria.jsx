@@ -1,6 +1,7 @@
 import { useState, useCallback } from 'react';
 import { getBooks } from '../services/api';
 import { useApi } from '../hooks/useApi';
+import { useIsMobile, useIsTablet } from '../hooks/useMediaQuery';
 import TarjetaLibro from '../components/TarjetaLibro';
 import BarraLateral from '../components/BarraLateral';
 
@@ -9,6 +10,9 @@ const DEFAULT_FILTERS = { category: '', type: '', year: '', max_price: '', searc
 export default function Library() {
   const [filters, setFilters] = useState(DEFAULT_FILTERS);
   const [page, setPage] = useState(1);
+  const isMobile = useIsMobile();
+  const isTablet = useIsTablet();
+  const stacked = isMobile || isTablet;
 
   const fetcher = useCallback(
     () => getBooks({ ...filters, page, limit: 12 }),
@@ -28,7 +32,7 @@ export default function Library() {
     <div style={styles.page}>
       <h1 style={styles.title}>Librería Universitaria</h1>
 
-      <div style={styles.layout}>
+      <div style={{ ...styles.layout, ...(stacked ? styles.layoutStacked : {}) }}>
         <BarraLateral filters={filters} onChange={handleFiltersChange} />
 
         <main style={styles.main}>
@@ -74,8 +78,9 @@ const styles = {
   page: { padding: '15px', background: '#f2f2f2', minHeight: '100vh' },
   title: { color: '#333', fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '15px' },
   layout: { display: 'flex', gap: '12px', alignItems: 'flex-start' },
-  main: { flex: 1 },
-  grid: { display: 'flex', flexWrap: 'wrap', gap: '12px' },
+  layoutStacked: { flexDirection: 'column' },
+  main: { flex: 1, width: '100%' },
+  grid: { display: 'flex', flexWrap: 'wrap', gap: '12px', justifyContent: 'center' },
   msg: { color: '#555', padding: '20px 0' },
   msgErr: { color: 'red', padding: '20px 0' },
   pagination: { display: 'flex', alignItems: 'center', gap: '10px', marginTop: '20px' },

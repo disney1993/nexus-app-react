@@ -119,8 +119,9 @@ export default function SpaceDetail() {
             <form onSubmit={handleReserve} style={styles.form}>
               <div style={styles.formRow}>
                 <div style={styles.field}>
-                  <label style={styles.label}>Inicio</label>
+                  <label htmlFor="reserva-inicio" style={styles.label}>Inicio</label>
                   <input
+                    id="reserva-inicio"
                     type="datetime-local"
                     value={startTime}
                     onChange={(e) => setStartTime(e.target.value)}
@@ -129,8 +130,9 @@ export default function SpaceDetail() {
                   />
                 </div>
                 <div style={styles.field}>
-                  <label style={styles.label}>Fin</label>
+                  <label htmlFor="reserva-fin" style={styles.label}>Fin</label>
                   <input
+                    id="reserva-fin"
                     type="datetime-local"
                     value={endTime}
                     onChange={(e) => setEndTime(e.target.value)}
@@ -178,8 +180,8 @@ const styles = {
   page: { padding: '15px', background: '#f2f2f2', minHeight: '100vh' },
   back: { background: '#eee', border: '1px solid #ccc', color: '#333', padding: '4px 12px', cursor: 'pointer', marginBottom: '15px' },
   container: { display: 'flex', gap: '20px', maxWidth: 1000, alignItems: 'flex-start', flexWrap: 'wrap' },
-  left: { flexShrink: 0 },
-  image: { width: 300, display: 'block', border: '1px solid #ccc' },
+  left: { flex: '1 1 220px', maxWidth: 300 },
+  image: { width: '100%', maxWidth: 300, display: 'block', border: '1px solid #ccc' },
   statusBox: { display: 'flex', alignItems: 'center', gap: '8px', marginTop: '10px', background: '#fff', border: '1px solid #ccc', padding: '6px 12px' },
   statusDot: { width: 12, height: 12, borderRadius: '50%', flexShrink: 0 },
   statusText: { color: '#333', fontWeight: 'bold', fontSize: '14px' },

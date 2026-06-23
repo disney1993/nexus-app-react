@@ -44,6 +44,7 @@ const styles = {
     border: '1px solid #ccc',
     cursor: 'pointer',
     width: 170,
+    maxWidth: '100%',
     flexShrink: 0,
   },
   cardHover: {
