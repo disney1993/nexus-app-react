@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { getSpaces } from '../services/api';
 import { useApi } from '../hooks/useApi';
+import { useIsMobile } from '../hooks/useMediaQuery';
 import TarjetaEspacio from '../components/TarjetaEspacio';
 
 // Opciones del filtro de tipo de espacio (value = lo que espera la API, label = lo que ve el usuario)
@@ -15,6 +16,7 @@ export default function Coworking() {
   const [occupiedFilter, setOccupiedFilter] = useState('');
   const [typeFilter, setTypeFilter] = useState('');
   const [minCapacity, setMinCapacity] = useState('');
+  const isMobile = useIsMobile();
 
   const fetcher = useCallback(() => {
     const params = {};
@@ -85,7 +87,7 @@ export default function Coworking() {
       )}
 
       {/* Floor plan grid */}
-      <div style={styles.grid}>
+      <div style={{ ...styles.grid, ...(isMobile ? styles.gridMobile : {}) }}>
         {filtered.map((space) => <TarjetaEspacio key={space.id} space={space} />)}
       </div>
 
@@ -114,6 +116,7 @@ const styles = {
   msg: { color: '#555', padding: '20px' },
   msgErr: { color: 'red', padding: '20px' },
   grid: { display: 'flex', flexWrap: 'wrap', gap: '12px' },
+  gridMobile: { gap: '8px' },
   legend: { color: '#666', fontSize: '12px', marginTop: '15px' },
   dot: { display: 'inline-block', width: 10, height: 10 },
 };

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { screen, fireEvent } from '@testing-library/react';
+import { screen, fireEvent, act } from '@testing-library/react';
 import { renderWithRouter } from '../test/utils';
 import Navbar from './Navbar';
 import { useAuth } from '../context/AuthContext';
@@ -25,11 +25,13 @@ describe('Navbar', () => {
     expect(screen.getByText('Ana García')).toBeInTheDocument();
   });
 
-  it('llama a logout al pulsar "Cerrar sesión"', () => {
+  it('llama a logout al pulsar "Cerrar sesión"', async () => {
     const logout = vi.fn().mockResolvedValue();
     useAuth.mockReturnValue({ user: { name: 'Ana', avatar: 'a.png' }, logout });
     renderWithRouter(<Navbar />);
-    fireEvent.click(screen.getByText('Cerrar sesión'));
+    await act(async () => {
+      fireEvent.click(screen.getByText('Cerrar sesión'));
+    });
     expect(logout).toHaveBeenCalled();
   });
 });

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useIsMobile } from '../hooks/useMediaQuery';
 
 // Traduce los tipos de espacio que llegan de la API al español para mostrarlos en pantalla
 const ETIQUETAS_TIPO = {
@@ -11,15 +12,16 @@ const ETIQUETAS_TIPO = {
 export default function SpaceCard({ space }) {
   const [hovered, setHovered] = useState(false);
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
 
   return (
     <div
-      style={{ ...styles.card, ...(hovered ? styles.cardHover : {}), border: space.occupied ? '2px solid #e94560' : '2px solid #4caf50' }}
+      style={{ ...styles.card, ...(isMobile ? styles.cardMobile : {}), ...(hovered ? styles.cardHover : {}), border: space.occupied ? '2px solid #e94560' : '2px solid #4caf50' }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onClick={() => navigate(`/coworking/${space.id}`)}
     >
-      <div style={styles.imgWrap}>
+      <div style={{ ...styles.imgWrap, ...(isMobile ? styles.imgWrapMobile : {}) }}>
         <img src={space.image_url} alt={space.name} style={styles.img} />
         <span style={{ ...styles.statusBadge, background: space.occupied ? '#e94560' : '#4caf50' }}>
           {space.occupied ? 'Ocupado' : 'Libre'}
@@ -54,10 +56,14 @@ const styles = {
     width: 250,
     maxWidth: '100%',
   },
+  cardMobile: {
+    width: 'calc(50% - 4px)',
+  },
   cardHover: {
     outline: '2px solid #0055aa',
   },
   imgWrap: { position: 'relative', height: 150 },
+  imgWrapMobile: { height: 100 },
   img: { width: '100%', height: '100%', objectFit: 'cover' },
   statusBadge: {
     position: 'absolute',

@@ -45,11 +45,11 @@ export default function Landing() {
         {error && <p style={styles.msgErr}>Error al cargar los libros.</p>}
 
         {bestsellers && (
-          <div style={styles.booksGrid}>
+          <div style={{ ...styles.booksGrid, ...(isMobile ? styles.booksGridMobile : {}) }}>
             {bestsellers.map((book, i) => (
-              <div key={book.id} style={styles.rankWrap}>
+              <div key={book.id} style={{ ...styles.rankWrap, ...(isMobile ? styles.rankWrapMobile : {}) }}>
                 <span style={styles.rank}>#{i + 1}</span>
-                <TarjetaLibro book={book} />
+                <TarjetaLibro book={book} fillContainer />
               </div>
             ))}
           </div>
@@ -59,9 +59,9 @@ export default function Landing() {
       {/* Services */}
       <section style={styles.servicesSection}>
         <h2 style={styles.sectionTitle}>Nuestros servicios</h2>
-        <div style={styles.servicesGrid}>
+        <div style={{ ...styles.servicesGrid, ...(isMobile ? styles.servicesGridMobile : {}) }}>
           {SERVICES.map((s) => (
-            <div key={s.title} style={styles.serviceCard}>
+            <div key={s.title} style={{ ...styles.serviceCard, ...(isMobile ? styles.serviceCardMobile : {}) }}>
               <span style={styles.serviceIcon}>{s.icon}</span>
               <h3 style={styles.serviceTitle}>{s.title}</h3>
               <p style={styles.serviceDesc}>{s.desc}</p>
@@ -100,7 +100,9 @@ const styles = {
   msg: { color: '#555', padding: '20px' },
   msgErr: { color: 'red', padding: '20px' },
   booksGrid: { display: 'flex', gap: '12px', flexWrap: 'wrap' },
+  booksGridMobile: { gap: '8px' },
   rankWrap: { position: 'relative' },
+  rankWrapMobile: { width: 'calc(50% - 4px)' },
   rank: {
     position: 'absolute',
     top: -8,
@@ -118,7 +120,9 @@ const styles = {
   },
   servicesSection: { background: '#e8e8e8', padding: '20px', borderTop: '1px solid #ccc' },
   servicesGrid: { display: 'flex', gap: '12px', flexWrap: 'wrap', maxWidth: 900, margin: '10px auto 0' },
+  servicesGridMobile: { gap: '8px' },
   serviceCard: { background: '#fff', border: '1px solid #ccc', padding: '15px', textAlign: 'center', width: 190, maxWidth: '100%' },
+  serviceCardMobile: { width: 'calc(50% - 4px)' },
   serviceIcon: { fontSize: '2rem' },
   serviceTitle: { color: '#333', fontSize: '14px', fontWeight: 'bold', margin: '8px 0 4px' },
   serviceDesc: { color: '#666', fontSize: '13px', lineHeight: 1.4 },

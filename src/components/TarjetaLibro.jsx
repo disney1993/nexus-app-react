@@ -1,13 +1,16 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useIsMobile } from '../hooks/useMediaQuery';
 
-export default function BookCard({ book, compact = false }) {
+export default function BookCard({ book, compact = false, fillContainer = false }) {
   const [hovered, setHovered] = useState(false);
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
+  const mobileStyle = fillContainer ? styles.cardMobileFill : styles.cardMobile;
 
   return (
     <div
-      style={{ ...styles.card, ...(hovered ? styles.cardHover : {}) }}
+      style={{ ...styles.card, ...(isMobile ? mobileStyle : {}), ...(hovered ? styles.cardHover : {}) }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onClick={() => navigate(`/libreria/${book.id}`)}
@@ -46,6 +49,12 @@ const styles = {
     width: 170,
     maxWidth: '100%',
     flexShrink: 0,
+  },
+  cardMobile: {
+    width: 'calc(50% - 4px)',
+  },
+  cardMobileFill: {
+    width: '100%',
   },
   cardHover: {
     border: '1px solid #0055aa',

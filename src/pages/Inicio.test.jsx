@@ -14,12 +14,13 @@ const libro = {
 };
 
 describe('Inicio', () => {
-  it('muestra el título de la landing y el CTA de login si no hay usuario', () => {
+  it('muestra el título de la landing y el CTA de login si no hay usuario', async () => {
     useAuth.mockReturnValue({ user: null });
     getBestsellers.mockResolvedValue([]);
     renderWithRouter(<Inicio />);
     expect(screen.getByText('Nexus')).toBeInTheDocument();
     expect(screen.getByText('Iniciar sesión')).toBeInTheDocument();
+    await waitFor(() => expect(getBestsellers).toHaveBeenCalled());
   });
 
   it('muestra los bestsellers cuando la API responde', async () => {

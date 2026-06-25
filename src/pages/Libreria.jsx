@@ -43,7 +43,7 @@ export default function Library() {
             <p style={styles.msg}>No se encontraron resultados.</p>
           )}
 
-          <div style={styles.grid}>
+          <div style={{ ...styles.grid, ...(isMobile ? styles.gridMobile : {}) }}>
             {books.map((book) => <TarjetaLibro key={book.id} book={book} />)}
           </div>
 
@@ -81,6 +81,7 @@ const styles = {
   layoutStacked: { flexDirection: 'column' },
   main: { flex: 1, width: '100%' },
   grid: { display: 'flex', flexWrap: 'wrap', gap: '12px', justifyContent: 'center' },
+  gridMobile: { gap: '8px' },
   msg: { color: '#555', padding: '20px 0' },
   msgErr: { color: 'red', padding: '20px 0' },
   pagination: { display: 'flex', alignItems: 'center', gap: '10px', marginTop: '20px' },
